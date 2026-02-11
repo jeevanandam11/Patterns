@@ -1,0 +1,94 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="java.util.List" %>
+<%@ page import="employee.Employee" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        a.button {
+            background-color: #28a745;
+            color: white;
+            padding: 8px 14px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        a.button:hover {
+            background-color: #218838;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        td a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        td a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Employee List</h2>
+<a class="button" href="http://localhost:8086/Batch_Jsp/employee-form.jsp">Add New Employee</a>
+
+<br><br>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    <%
+        List<Employee> list = (List<Employee>) request.getAttribute("employeeList");
+        if (list != null && !list.isEmpty()) {
+            for (Employee e : list) {
+    %>
+        <tr>
+            <td><%= e.getId() %></td>
+            <td><%= e.getName() %></td>
+            <td><%= e.getEmail() %></td>
+            <td><%= e.getDepartment() %></td>
+            <td>
+                <a href="EmployeeServlet?action=EDIT&id=<%= e.getId() %>">Edit</a> |
+                <a href="EmployeeServlet?action=DELETE&id=<%= e.getId() %>" onclick="return confirm('Are you sure you want to delete this employee?')">Delete</a>
+            </td>
+        </tr>
+    <%
+            }
+        } else {
+    %>
+        <tr><td colspan="5">No employee data found.</td></tr>
+    <%
+        }
+    %>
+    </tbody>
+</table>
+
+</body>
+</html>

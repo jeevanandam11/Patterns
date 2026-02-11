@@ -1,0 +1,63 @@
+body {
+  background-color: aliceblue;
+}
+.container {
+  width: 40rem;
+  height: 38rem;
+  background-color: white;
+  padding: 0.6rem;
+  padding-bottom: 1rem;
+  margin-top: 1rem;
+}
+.label_add {
+  display: block;
+  margin-bottom: 1.8rem;
+  font-weight: bold;
+  color: #444;
+  font-size: large;
+  padding-top: 1rem;
+  margin-right: 2rem;
+}
+
+input {
+  height: 1.8rem;
+  width: 30rem;
+  font-size: medium;
+  border-radius: 0.4rem;
+  border: 1px solid #545454;
+}
+.input_add {
+  padding-bottom: 1rem;
+}
+.register {
+  background-color: #007bff;
+  color: white;
+  height: 2rem;
+  width: 16rem;
+  border-radius: 0.4rem;
+  border: #717171;
+  font-weight: 500;
+  font-size: medium;
+}
+.register:hover {
+  background-color: #006adc;
+}
+.register:active {
+  background-color: #007bff;
+}
+.Students_List {
+  background-color: white;
+  color: #007bff;
+  height: 2rem;
+  width: 16rem;
+  margin-top: 1.4rem;
+  border: none;
+  font-weight: 500;
+  font-size: medium;
+}
+.Students_List:hover {
+  text-decoration: underline;
+}
+.Students_List:active {
+  text-decoration: underline;
+}
